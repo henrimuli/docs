@@ -6,12 +6,13 @@ description: "Which post types each platform accepts, what Hivra does when they 
 
 Hivra is built around one upload, many platforms — but each network's API only allows certain formats. YouTube expects video. Instagram won't accept plain text. TikTok has no API path for text-only posts. When you choose media that a platform can't accept, Hivra steps in automatically so you never accidentally publish the wrong format to the wrong destination.
 
-This article explains the three post types in the Composer and how Hivra protects you by deselecting incompatible accounts. Deselected accounts can always be re-selected after you fix or swap your media.
+This article explains the four post types in the Composer and how Hivra protects you by deselecting incompatible accounts. Deselected accounts can always be re-selected after you fix or swap your media.
 
-## The three post types
+## The four post types
 
 - **Video posts** — The default path. Upload an MP4 or MOV file, write your captions, set a thumbnail, configure per-platform settings, then publish or schedule. Supported on all six platforms.
 - **Image posts** — Upload a single JPG, PNG, or WebP file. Published where APIs allow — not YouTube. TikTok publishes it as a photo post; Instagram publishes it through the Reels/media API.
+- **Carousel posts** — Upload 2 to 20 JPG, PNG, or WebP images. Select **Carousel Post** at the media step. Published to Instagram, TikTok, Facebook, X, and Threads. YouTube is not supported.
 - **Text-only posts** — No media attached. Select **Text Only** at the media step. Caption is required. Only Facebook Page, X, and Threads support text-only posts.
 
 <Tip>
@@ -20,14 +21,14 @@ This article explains the three post types in the Composer and how Hivra protect
 
 ## Which platforms accept each post type?
 
-| Platform | Video | Image | Text-only | Notes |
-| --- | --- | --- | --- | --- |
-| **YouTube** | ✓ | ✗ | ✗ | Shorts-style (composer cap: 3 min). Image or text posts auto-remove YouTube. |
-| **Instagram** | ✓ Reels | ✓ | ✗ | Images publish via the Reels/media API. Optional Share to Story on both video and image posts. |
-| **TikTok** | ✓ | ✓ Photo post | ✗ | Max duration up to 10 min, may be lower depending on account settings. |
-| **Facebook Page** | ✓ | ✓ | ✓ | Text cannot use Share to Story. Video and image can include a Story companion. |
-| **X** | ✓ | ✓ | ✓ | — |
-| **Threads** | ✓ | ✓ | ✓ | Carousel exists in the API but is not yet supported in the Composer. |
+| Platform | Video | Image | Carousel | Text-only | Notes |
+| --- | --- | --- | --- | --- | --- |
+| **YouTube** | ✓ | ✗ | ✗ | ✗ | Shorts-style (composer cap: 3 min). Image, carousel, or text posts auto-remove YouTube. |
+| **Instagram** | ✓ Reels | ✓ | ✓ | ✗ | Images publish via the Reels/media API. Optional Share to Story on video and image posts (hidden for carousels). |
+| **TikTok** | ✓ | ✓ Photo post | ✓ | ✗ | Max duration up to 10 min, may be lower depending on account settings. |
+| **Facebook Page** | ✓ | ✓ | ✓ | ✓ | Text cannot use Share to Story. Video and image can include a Story companion (hidden for carousels). |
+| **X** | ✓ | ✓ | ✓ | ✓ | — |
+| **Threads** | ✓ | ✓ | ✓ | ✓ | — |
 
 <Note>
   Instagram image posts appear to followers as a standard image post, but they are published through the same Reels/media API path — not a separate static-feed-only endpoint.
@@ -41,8 +42,8 @@ When you add media (or choose **Text Only**), Hivra checks each selected platfor
   <Step title="You pick destinations in Posting To">
     Toggle the account tiles for the platforms you want to reach.
   </Step>
-  <Step title="You add media or choose Text Only">
-    Drop a video or image file, or click **Text Only** at the media step to create a post with no attachment.
+  <Step title="You add media, choose Text Only, or Carousel Post">
+    Drop a video or image file, click **Text Only** for a post with no attachment, or click **Carousel Post** to upload multiple images.
   </Step>
   <Step title="Hivra checks compatibility">
     The Composer evaluates post type and, for video, duration — against each selected platform's limits.
@@ -54,7 +55,7 @@ When you add media (or choose **Text Only**), Hivra checks each selected platfor
 
 **Modal types you may see:**
 
-- **Platform limits** — Appears when a video exceeds a platform's duration cap, or when an image post removes YouTube.
+- **Platform limits** — Appears when a video exceeds a platform's duration cap, or when an image or carousel post removes YouTube.
 - **Text-only post** — Appears when you choose **Text Only**; lists the platforms that were removed (YouTube, Instagram, TikTok).
 
 <Note>
@@ -100,6 +101,18 @@ To publish an image, drop a JPG, PNG, or WebP file into the Composer upload area
 - **TikTok** — Publishes as a TikTok photo post.
 - **Instagram** — Publishes as an image post through the Reels/media API.
 - **Facebook, X, Threads** — Standard image post.
+
+## Carousel posts
+
+To publish a carousel, select **Carousel Post** at the media step and upload between 2 and 20 JPG, PNG, or WebP files. You can drag the slides into the correct order in the Composer's upload area.
+
+**What to expect per platform:**
+
+- **YouTube** — Auto-removed immediately. YouTube does not allow carousel posting via their API. A **Platform limits** modal confirms this.
+- **TikTok** — Publishes as a TikTok photo post with swipeable slides.
+- **Instagram** — Publishes as a standard carousel post to your feed. The Story companion option is hidden for carousels.
+- **Facebook** — Publishes as a multi-photo carousel post to your Page. The Story companion option is hidden for carousels.
+- **X, Threads** — Standard multi-image post.
 
 ## Text-only posts
 
@@ -157,10 +170,8 @@ For a full breakdown of every error state, see [Troubleshooting Publishing](/tro
 
 The following are not currently supported in the Composer:
 
-- Threads carousel posts
 - TikTok first comment (API limitation)
 - YouTube long-form as a mode distinct from Shorts in Composer duration logic
-- Multi-image / carousel posts on any network
 - Publishing to personal Facebook profiles (Facebook Pages only)
 
 ## Related articles
